@@ -1,0 +1,23 @@
+name: ${APP_NAME}
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.1-alpine
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./config:/mosquitto/config
+      - ./data:/mosquitto/data
+      - ./log:/mosquitto/log
+  application:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - ..:/usr/src/app
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: Europe/Paris
+
