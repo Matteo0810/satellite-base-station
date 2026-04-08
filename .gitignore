@@ -14,3 +14,6 @@ yarn-error.log
 .env.production.local
 .cache
 dist
+
+.devcontainer/data
+.devcontainer/log
