@@ -6,7 +6,7 @@ import express from "express";
 
 import { Server } from "socket.io";
 
-import logger from "core/logger.js";
+import logger from "./core/logger.js";
 
 const app = express();
 const server = http.createServer(app);
